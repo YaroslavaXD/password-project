@@ -1,30 +1,30 @@
-#с 1 по 5 происходит одно и тоже действие
-file = open("passwords.txt", "w") #создаем и открываем файл
-file.write("admin:12345\n") #пароль записываем в файл
-file.write("user:qwerty\n") #имя пользователя записываем  файл
-file.write("hacker:0000\n") # логин:пароль
-file.close() #файл закрывается
+with open("passwords.txt", "w", encoding="utf-8") as file:   #используем with open — файл сам закроется после блока
+    file.write("admin:12345\n")  #записываем логин admin и пароль 12345
+    file.write("user:qwerty\n")  #записываем логин user и пароль qwerty
 
-login = input("Введите логин: ") #пользователь водит логин
-password = input("Введите пароль: ") #пользователь вводит пароль
+login = input("Введите логин: ").strip() #пользователь вводит логин, strip убирает лишние пробелы
+password = input("Введите пароль: ").strip() #пользователь вводит пароль, strip убирает лишние пробелы
 
-file = open("passwords.txt", "r") #опять открываем файл,но теперь читаем строки
-lines = file.readlines() #читаем весь файл
-file.close() #закрываем файл
+with open("passwords.txt", "r", encoding="utf-8") as file: #открываем файл для чтения через with
+    lines = file.readlines() #считываем все строки файла в список
 
-found = False #ищем совпадения,совпадений нет
+found = False  #пока совпадений нет
 
-for line in lines:  #перебираем элементы списка,превращает элементы списка в логины и пароли
-    line = line.strip()  #убираем перенос строки
-    parts = line.split(":")  #делим на логин и пароль
+for line in lines: #перебираем строки файла по очереди
+    line = line.strip() #убираем символ новой строки \n
+    parts = line.split(":")  #делим строку по : на логин и пароль
 
-    stored_login = parts[0] #берем логин
-    stored_password = parts[1] #берем пароль
+    if len(parts) != 2:  #проверяем что после split получилось 2 части
+        continue #если нет пропускаем строку
 
-    if login == stored_login and password == stored_password: #проверяем совпал ли логин и пароль
-        found = True #ищем совпадения,совпадения найдены
+    stored_login = parts[0].strip() #берём логин из файла
+    stored_password = parts[1].strip() #берём пароль из файла
 
-if found: #если все найдено то
-    print("Доступ разрешен. Добро пожаловать,", login) #выводим этот текст
-else:
-    print("ОШИБКА: Неверные учетные данные") #иначе выподим этот текст
+    if login == stored_login and password == stored_password: #если введённые данные совпали
+        found = True #пользователь найден
+        break  #сразу выходим из цикла, дальше искать не нужно
+
+if found:  #eсли найдено совпадение
+    print("Добро пожаловать,", login)   #разрешаем вход
+else:   #если совпадений нет
+    print("Непраильный  ввод")  #выводим ошибку
