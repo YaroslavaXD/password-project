@@ -1,30 +1,36 @@
-with open("passwords.txt", "w", encoding="utf-8") as file:   #используем with open — файл сам закроется после блока
-    file.write("admin:12345\n")  #записываем логин admin и пароль 12345
-    file.write("user:qwerty\n")  #записываем логин user и пароль qwerty
-
-login = input("Введите логин: ").strip() #пользователь вводит логин, strip убирает лишние пробелы
-password = input("Введите пароль: ").strip() #пользователь вводит пароль, strip убирает лишние пробелы
-
-with open("passwords.txt", "r", encoding="utf-8") as file: #открываем файл для чтения через with
-    lines = file.readlines() #считываем все строки файла в список
-
-found = False  #пока совпадений нет
-
-for line in lines: #перебираем строки файла по очереди
-    line = line.strip() #убираем символ новой строки \n
-    parts = line.split(":")  #делим строку по : на логин и пароль
-
-    if len(parts) != 2:  #проверяем что после split получилось 2 части
-        continue #если нет пропускаем строку
-
-    stored_login = parts[0].strip() #берём логин из файла
-    stored_password = parts[1].strip() #берём пароль из файла
-
-    if login == stored_login and password == stored_password: #если введённые данные совпали
-        found = True #пользователь найден
-        break  #сразу выходим из цикла, дальше искать не нужно
-
-if found:  #eсли найдено совпадение
-    print("Добро пожаловать,", login)   #разрешаем вход
-else:   #если совпадений нет
-    print("Непраильный  ввод")  #выводим ошибку
+password = input("Введите пароль: ")  #просим пользователя написать пароль
+score = 0  #тут будут храниться баллы
+has_digit = False  #пока цифру не нашли
+has_upper = False  #пока большую букву не нашли
+has_lower = False  #пока маленькую букву не нашли
+has_special = False  #пока спецсимвол не нашли
+if len(password) > 8:  #если пароль длиннее 8 символов
+    score += 1  #добавляем 1 балл
+for symbol in password:  #проверяем каждый символ в пароле
+    if symbol.isdigit():  #если это цифра
+        has_digit = True  #запоминаем что цифра есть
+    if symbol.isupper():  #если это большая буква
+        has_upper = True  #запоминаем что большая буква есть
+    if symbol.islower():  #если это маленькая буква
+        has_lower = True  #запоминаем что маленькая буква есть
+    if not symbol.isalnum():  #если это не буква и не цифра
+        has_special = True  #значит это спецсимвол
+if has_digit:  #если цифра есть
+    score += 1  #даем балл
+if has_upper:  #если большая буква есть
+    score += 1  #даем балл
+if has_lower:  #если маленькая буква есть
+    score += 1  #даем балл
+if has_special:  #если спецсимвол есть
+    score += 1   #даем балл
+if "qwerty" in password or "123" in password:  #если есть слабая комбинация
+    score -= 2  #убираем 2 балла
+if score < 0:  #если баллов меньше 0
+    score = 0  #делаем 0
+print("Балл:", score, "/5")  #показываем сколько баллов
+if score <= 2:  #если от 0 до 2
+    print("Слабый пароль.")  #пароль слабый
+elif score <= 4:  #если 3 или 4
+    print("Средний.")  #пароль средний
+else:  # если 5
+    print("Надежный.")  #пароль надежный
