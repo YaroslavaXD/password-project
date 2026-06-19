@@ -1,36 +1,15 @@
-password = input("Введите пароль: ")  #просим пользователя написать пароль
-score = 0  #тут будут храниться баллы
-has_digit = False  #пока цифру не нашли
-has_upper = False  #пока большую букву не нашли
-has_lower = False  #пока маленькую букву не нашли
-has_special = False  #пока спецсимвол не нашли
-if len(password) > 8:  #если пароль длиннее 8 символов
-    score += 1  #добавляем 1 балл
-for symbol in password:  #проверяем каждый символ в пароле
-    if symbol.isdigit():  #если это цифра
-        has_digit = True  #запоминаем что цифра есть
-    if symbol.isupper():  #если это большая буква
-        has_upper = True  #запоминаем что большая буква есть
-    if symbol.islower():  #если это маленькая буква
-        has_lower = True  #запоминаем что маленькая буква есть
-    if not symbol.isalnum():  #если это не буква и не цифра
-        has_special = True  #значит это спецсимвол
-if has_digit:  #если цифра есть
-    score += 1  #даем балл
-if has_upper:  #если большая буква есть
-    score += 1  #даем балл
-if has_lower:  #если маленькая буква есть
-    score += 1  #даем балл
-if has_special:  #если спецсимвол есть
-    score += 1   #даем балл
-if "qwerty" in password or "123" in password:  #если есть слабая комбинация
-    score -= 2  #убираем 2 балла
-if score < 0:  #если баллов меньше 0
-    score = 0  #делаем 0
-print("Балл:", score, "/5")  #показываем сколько баллов
-if score <= 2:  #если от 0 до 2
-    print("Слабый пароль.")  #пароль слабый
-elif score <= 4:  #если 3 или 4
-    print("Средний.")  #пароль средний
-else:  # если 5
-    print("Надежный.")  #пароль надежный
+checks = [450, 520, 480, 12000, 510, 490, 15000, 530]  # список чеков за день
+average = sum(checks) / len(checks)  # считаем средний чек
+sorted_checks = sorted(checks)  # сортируем чеки по возрастанию
+n = len(sorted_checks)  # узнаем количество чеков
+if n % 2 == 0:  # если количество чеков четное
+    median = (sorted_checks[n // 2 - 1] + sorted_checks[n // 2]) / 2  #берем среднее двух чисел посередине
+else: # если количество чеков нечетное
+    median = sorted_checks[n // 2]  #берем центральный элемент
+suspicious = []  #создаем пустой список для подозрительных чеков
+for check in checks:  #перебираем все чеки
+    if check > average * 3:  # проверяем больше ли чек среднего в 3 раза
+        suspicious.append(check)  #добавляем подозрительный чек в список
+print("Средний чек:", average)
+print("Медиана:", median)
+print("Подозрительные транзакции:", suspicious)
